@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>EKG Slideshow</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+    }
+    h1 {
+      color: #0073e6;
+    }
+    .slideshow-container {
+      max-width: 700px;
+      margin: auto;
+    }
+    .slide {
+      display: none;
+    }
+    .slide img {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid #0073e6;
+    }
+    .controls {
+      margin-top: 15px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #0073e6;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #005bb5;
+    }
+    .all-slides {
+      margin-top: 15px;
+      display: none;
+    }
+    .all-slides button {
+      background-color: #bbb;
+      color: black;
+    }
+    .all-slides button:hover {
+      background-color: #0073e6;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>EKG Slideshow</h1>
+
+  <div class="slideshow-container">
+    <div class="slide"><img src="img.1.jpg" alt="EKG 1"></div>
+    <div class="slide"><img src="img.2.jpg" alt="EKG 2"></div>
+    <div class="slide"><img src="img.3.jpg" alt="EKG 3"></div>
+    <div class="slide"><img src="img.4.jpg" alt="EKG 4"></div>
+    <div class="slide"><img src="img.5.jpg" alt="EKG 5"></div>
+    <div class="slide"><img src="img.6.jpg" alt="EKG 6"></div>
+    <div class="slide"><img src="img.7.jpg" alt="EKG 7"></div>
+    <div class="slide"><img src="img.8.jpg" alt="EKG 8"></div>
+    <div class="slide"><img src="img.9.jpg" alt="EKG 9"></div>
+    <div class="slide"><img src="img.10.jpg" alt="EKG 10"></div>
+    <div class="slide"><img src="img.11.jpg" alt="EKG 11"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="changeSlide(-1)">สไลด์ก่อนหน้า</button>
+    <button onclick="changeSlide(1)">สไลด์ถัดไป</button>
+    <button onclick="toggleAllSlides()">สไลด์ทั้งหมด</button>
+  </div>
+
+  <div class="all-slides" id="allSlides">
+    <button onclick="goToSlide(1)">1</button>
+    <button onclick="goToSlide(2)">2</button>
+    <button onclick="goToSlide(3)">3</button>
+    <button onclick="goToSlide(4)">4</button>
+    <button onclick="goToSlide(5)">5</button>
+    <button onclick="goToSlide(6)">6</button>
+    <button onclick="goToSlide(7)">7</button>
+    <button onclick="goToSlide(8)">8</button>
+    <button onclick="goToSlide(9)">9</button>
+    <button onclick="goToSlide(10)">10</button>
+    <button onclick="goToSlide(11)">11</button>
+  </div>
+
+  <script>
+    let slideIndex = 1;
+    showSlide(slideIndex);
+
+    function changeSlide(n) {
+      showSlide(slideIndex += n);
+    }
+
+    function goToSlide(n) {
+      showSlide(slideIndex = n);
+      document.getElementById("allSlides").style.display = "none"; // ซ่อนปุ่มทั้งหมดหลังเลือก
+    }
+
+    function showSlide(n) {
+      let slides = document.getElementsByClassName("slide");
+      if (n > slides.length) slideIndex = 1;
+      if (n < 1) slideIndex = slides.length;
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slides[slideIndex-1].style.display = "block";
+    }
+
+    function toggleAllSlides() {
+      let panel = document.getElementById("allSlides");
+      if (panel.style.display === "none" || panel.style.display === "") {
+        panel.style.display = "block";
+      } else {
+        panel.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
